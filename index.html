@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#103c31" />
+    <title>A Christmas Wish</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="card" aria-live="polite">
+      <div class="snow" aria-hidden="true"></div>
+      <header class="card-header">
+        <span class="tiny-star" aria-hidden="true">✦</span>
+        <p class="eyebrow">A LITTLE CHRISTMAS MAGIC</p>
+        <div class="steps" aria-label="Card progress">
+          <span class="step active" data-step="1">1</span><i></i>
+          <span class="step" data-step="2">2</span><i></i>
+          <span class="step" data-step="3">3</span><i></i>
+          <span class="step" data-step="4">4</span>
+        </div>
+      </header>
+
+      <section class="page active" id="page1">
+        <p class="eyebrow">25 DECEMBER</p>
+        <h1>A letter just<br />for you</h1>
+        <p class="intro">A little something, wrapped with love and a sprinkle of Christmas magic.</p>
+        <div class="envelope-wrap" aria-hidden="true">
+          <div class="envelope">
+            <div class="letter-peek">Merry<br />Christmas <span>♥</span></div>
+            <div class="envelope-back"></div>
+            <div class="flap"></div>
+            <div class="envelope-front"></div>
+            <div class="seal">✦</div>
+          </div>
+        </div>
+        <button class="button" id="openLetter">Open your letter <span>→</span></button>
+      </section>
+
+      <section class="page" id="page2" hidden>
+        <p class="eyebrow">A CHRISTMAS SURPRISE</p>
+        <h1>A little wish,<br />just for you</h1>
+        <p class="intro">Someone special has sent you a Christmas message. Follow the snow to find your surprise.</p>
+        <div class="message-mark" aria-hidden="true">✉</div>
+        <button class="button" id="toScene">Continue <span>→</span></button>
+        <button class="text-button back-button" data-back="1">← Back</button>
+      </section>
+
+      <section class="page scene-page" id="page3" hidden>
+        <p class="eyebrow">A WINTER’S NIGHT</p>
+        <h1>Look what’s<br />under the tree!</h1>
+        <p class="intro">There’s a Christmas card waiting under the tree. Tap it to open your wish.</p>
+        <div class="winter-scene" aria-label="A Christmas card beneath a decorated Christmas tree">
+          <div class="moon"></div>
+          <div class="tree" aria-hidden="true">
+            <span class="tree-star">★</span><span class="tree-layer layer-one"></span>
+            <span class="tree-layer layer-two"></span><span class="tree-layer layer-three"></span>
+            <span class="trunk"></span>
+            <i class="ornament o1"></i><i class="ornament o2"></i><i class="ornament o3"></i><i class="ornament o4"></i><i class="ornament o5"></i>
+          </div>
+          <button class="fallen-letter" id="openWish" aria-label="Open the Christmas wish letter">
+            <span>For you</span><b>♥</b>
+          </button>
+          <span class="snow-ground"></span>
+        </div>
+        <button class="text-button back-button" data-back="2">← Back</button>
+      </section>
+
+      <section class="page wish-page" id="page4" hidden>
+        <p class="eyebrow">A WISH FOR YOU</p>
+        <div class="wish-ornament" aria-hidden="true">✦</div>
+        <h1>Merry Christmas!</h1>
+        <p class="from-line recipient-line">To <strong id="toName">you</strong></p>
+        <p class="from-line">With love, <strong id="fromName">Someone who cares</strong></p>
+        <div class="wish-card">
+          <p>May your home be filled with laughter, your heart with peace, and your days with the warmth of the people you love.</p>
+          <p>Wishing you and everyone dear to you a joyful Christmas and a bright, beautiful New Year. May kindness, hope, and a little bit of magic follow you wherever you go.</p>
+          <p class="wish-signoff">You deserve all the happiness in the world. <span>♥</span></p>
+        </div>
+        <button class="button" id="tryYourself">Try yourself <span>→</span></button>
+        <div class="try-panel" id="tryPanel" hidden>
+          <p class="try-title">Make a Christmas card of your own</p>
+          <label class="sender-label" for="newSender">Your name</label>
+          <input id="newSender" type="text" maxlength="60" placeholder="Who is sending this wish?" autocomplete="name" />
+          <label class="sender-label" for="newRecipient">Send the wish to (optional)</label>
+          <input id="newRecipient" type="text" maxlength="60" placeholder="A friend, family member, or everyone" />
+          <button class="button create-link" id="makeLink">Create my card link <span>↗</span></button>
+          <div class="link-result" id="linkResult" hidden>
+            <p class="hint">Your link will open with these names on the card. The page must be hosted online for others to open it.</p>
+            <input id="shareLink" type="text" readonly aria-label="Your Christmas card link" />
+            <button class="text-button" id="copyLink">Copy link</button>
+          </div>
+        </div>
+      </section>
+      <footer>MADE WITH <span>♥</span> THIS CHRISTMAS</footer>
+    </main>
+
+    <button class="site-content-toggle" id="siteContentToggle" type="button" aria-expanded="false" aria-controls="siteContent">More about this card <span aria-hidden="true">＋</span></button>
+
+    <section class="site-content" id="siteContent" aria-label="Christmas card guide and site information">
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#how-to">How it works</a>
+        <a href="#card-tips">Card-writing tips</a>
+        <a href="#about">About</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+
+      <article class="info-panel" id="how-to">
+        <p class="eyebrow">A SIMPLE WAY TO SHARE A WISH</p>
+        <h2>How to make and share your Christmas card</h2>
+        <ol class="guide-list">
+          <li><strong>Open the card:</strong> Follow the steps above and tap the letter beneath the Christmas tree to read the greeting.</li>
+          <li><strong>Personalize it:</strong> Choose “Try yourself” and enter a sender name and, if you like, a recipient name.</li>
+          <li><strong>Create your link:</strong> The names are added to the card’s web address. Copy the link and send it to someone you care about.</li>
+          <li><strong>Share thoughtfully:</strong> Anyone with the link can see the names in it. Avoid putting private or sensitive information in the fields.</li>
+        </ol>
+        <p class="content-note">The card needs to be published on a public website before its link can be opened by other people. A link to a file stored on your own device will not work for recipients.</p>
+      </article>
+
+      <article class="info-panel" id="card-tips">
+        <p class="eyebrow">MAKE YOUR MESSAGE PERSONAL</p>
+        <h2>Three thoughtful Christmas card ideas</h2>
+        <div class="tip-grid">
+          <section><h3>Remember a shared moment</h3><p>Mention a small, happy memory from the year. A specific detail often feels more personal than a general greeting.</p></section>
+          <section><h3>Keep the wish sincere</h3><p>Wish the recipient something meaningful to them, such as restful days, time with family, or a fresh start in the New Year.</p></section>
+          <section><h3>Make it easy to read</h3><p>Use a name they recognize, keep the message warm and clear, and check the link before you send it.</p></section>
+        </div>
+      </article>
+
+      <article class="info-panel" id="about">
+        <p class="eyebrow">ABOUT THIS CARD</p>
+        <h2>A small Christmas greeting made for sharing</h2>
+        <p>This interactive Christmas card guides you through an illustrated winter scene to a festive greeting. You can add names to create a personalized link without creating an account. The page is designed for a simple, cheerful seasonal message—not for sending private information.</p>
+      </article>
+
+      <article class="info-panel" id="privacy">
+        <p class="eyebrow">YOUR INFORMATION</p>
+        <h2>Privacy information</h2>
+        <p>The sender and recipient names you enter are used in your browser to create a shareable URL. The names become part of that URL, so they may appear in browser history and in any message where you share the link. This page’s card-making feature does not submit those names to a form or store them in an account. Do not enter sensitive information.</p>
+        <p>The copy button uses your browser’s clipboard feature when you choose it. The optional music is generated in your browser and starts only after you open the letter. This version of the page does not include an account system or analytics code.</p>
+        <p>If advertising is added, third-party advertising providers such as Google may use cookies or similar technologies to serve and measure ads, subject to their policies and applicable consent requirements. The site owner should update this notice and provide any legally required consent choices before enabling advertising.</p>
+      </article>
+
+      <p class="site-owner-note">Before applying for advertising, publish this page on your own live website, add a working contact method for the site owner, and make sure the privacy notice accurately describes the services, cookies, and advertising actually used. This card currently contains no ad code. Approval is decided by Google and cannot be guaranteed.</p>
+    </section>
+    <script src="script.js"></script>
+  </body>
+</html>
